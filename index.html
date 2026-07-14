@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهيم موسوني - مطور ويب | كاتب | مترجم</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #1e1e2a;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 15px 0;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0d6efd;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #1e1e2a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #0d6efd;
+            border-bottom-color: #0d6efd;
+        }
+
+        /* ===== LANGUAGE SWITCHER ===== */
+        .lang-switcher {
+            display: flex;
+            gap: 6px;
+            background: #f1f3f5;
+            padding: 4px;
+            border-radius: 30px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #495057;
+        }
+
+        .lang-btn.active {
+            background: #0d6efd;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 50px;
+            height: 4px;
+            background: #0d6efd;
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            border-radius: 4px;
+        }
+
+        /* ===== HERO ===== */
+        #home {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5fe 100%);
+            padding: 100px 0 80px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .hero-content h1 span {
+            color: #0d6efd;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #495057;
+            margin: 15px 0 25px;
+        }
+
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .hero-tags span {
+            background: #e9ecef;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e1e2a;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0d6efd;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0b5ed7;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0d6efd;
+            border: 2px solid #0d6efd;
+            margin-right: 12px;
+        }
+
+        .btn-outline:hover {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+        /* ===== ABOUT ===== */
+        #about p {
+            font-size: 18px;
+            max-width: 750px;
+            margin-bottom: 15px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .about-grid div {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9ecef;
+        }
+
+        .about-grid i {
+            color: #0d6efd;
+            font-size: 26px;
+            margin-left: 12px;
+        }
+
+        /* ===== PORTFOLIO ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edf2f7;
+            transition: 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .portfolio-item .icon-box {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #6c7a92;
+            background: #dbe4f0;
+        }
+
+        .portfolio-item .info {
+            padding: 22px;
+        }
+
+        .portfolio-item h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .portfolio-item p {
+            color: #6c7a92;
+            font-size: 15px;
+        }
+
+        /* ===== RESUME ===== */
+        .resume-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px 30px;
+            margin-bottom: 18px;
+            border-right: 5px solid #0d6efd;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9ecef;
+            border-right-width: 5px;
+        }
+
+        .resume-item h3 {
+            font-size: 20px;
+        }
+
+        .resume-item .date {
+            color: #0d6efd;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .testimonial-card i.fa-star {
+            color: #ffc107;
+            font-size: 18px;
+        }
+
+        .testimonial-card h4 {
+            margin-top: 12px;
+            font-size: 17px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info i {
+            width: 32px;
+            color: #0d6efd;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+
+        form textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #ffffff;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+            color: #6c7a92;
+        }
+
+        .social-links a {
+            font-size: 22px;
+            margin: 0 10px;
+            color: #1e1e2a;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #0d6efd;
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .about-grid,
+            .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .hero-tags span {
+                font-size: 13px;
+                padding: 6px 16px;
+            }
+            .btn {
+                padding: 12px 28px;
+                font-size: 16px;
+            }
+            .lang-switcher {
+                order: 10;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 10px;
+                font-size: 14px;
+            }
+            .hero-content h1 {
+                font-size: 26px;
+            }
+            section {
+                padding: 45px 0;
+            }
+        }
+
+        /* ===== LTR for English/French ===== */
+        html[dir="ltr"] {
+            direction: ltr;
+            text-align: left;
+        }
+
+        html[dir="ltr"] .section-title::after {
+            left: 0;
+            right: auto;
+        }
+
+        html[dir="ltr"] .resume-item {
+            border-right: none;
+            border-left: 5px solid #0d6efd;
+        }
+
+        html[dir="ltr"] .about-grid i {
+            margin-left: 0;
+            margin-right: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="container nav">
+        <div class="logo">راهيم <span>موسوني</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" data-key="nav-home">الرئيسية</a></li>
+            <li><a href="#about" data-key="nav-about">عني</a></li>
+            <li><a href="#portfolio" data-key="nav-portfolio">أعمالي</a></li>
+            <li><a href="#resume" data-key="nav-resume">السيرة الذاتية</a></li>
+            <li><a href="#testimonials" data-key="nav-testimonials">آراء العملاء</a></li>
+            <li><a href="#contact" data-key="nav-contact">تواصل</a></li>
+            <li>
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ar">عربي</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+    <div class="container hero-content">
+        <h1 data-key="hero-title">مرحباً، أنا <span>راهيم موسوني</span></h1>
+        <p data-key="hero-sub">مطور ويب | كاتب | مترجم</p>
+        <div class="hero-tags">
+            <span data-key="hero-tag1">💻 Front-End Developer</span>
+            <span data-key="hero-tag2">✍️ كاتب محتوى</span>
+            <span data-key="hero-tag3">🌍 مترجم (عربي - إنجليزي - فرنسي)</span>
+        </div>
+        <div>
+            <a href="#portfolio" class="btn" data-key="hero-btn1">اطلع على أعمالي</a>
+            <a href="#contact" class="btn btn-outline" data-key="hero-btn2">تواصل معي</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title" data-key="about-title">عنّي</h2>
+        <p data-key="about-p1">أنا راهيم موسوني، شغوف بمجال تطوير الويب، الكتابة الإبداعية، والترجمة الاحترافية. أدمج بين التقنية واللغة لأقدّم محتوى رقمي مميز ومواقع ويب سلسة وجذابة.</p>
+        <p data-key="about-p2">أعمل على تحويل الأفكار إلى تجارب رقمية، وأساعد العلامات التجارية في إيصال صوتها بوضوح واحترافية.</p>
+        <div class="about-grid">
+            <div data-key="about-grid1"><i class="fas fa-code"></i> <strong>مطور ويب</strong> – HTML, CSS, JavaScript, React</div>
+            <div data-key="about-grid2"><i class="fas fa-pen-fancy"></i> <strong>كاتب</strong> – تدوين، محتوى تسويقي، مقالات</div>
+            <div data-key="about-grid3"><i class="fas fa-language"></i> <strong>مترجم</strong> – عربي، إنجليزي، فرنسي</div>
+            <div data-key="about-grid4"><i class="fas fa-rocket"></i> <strong>شغفي</strong> – الإبداع والدقة والجودة</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio">
+    <div class="container">
+        <h2 class="section-title" data-key="portfolio-title">أعمالي</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="icon-box">🖥️</div>
+                <div class="info"><h3 data-key="port1-title">موقع شركة تقنية</h3><p data-key="port1-desc">تصميم وتطوير موقع متجاوب لشركة ناشئة.</p></div>
+            </div>
+            <div class="portfolio-item">
+                <div class="icon-box">📝</div>
+                <div class="info"><h3 data-key="port2-title">مدونة شخصية</h3><p data-key="port2-desc">قوالب كتابة احترافية ومحتوى متجدد.</p></div>
+            </div>
+            <div class="portfolio-item">
+                <div class="icon-box">🌐</div>
+                <div class="info"><h3 data-key="port3-title">ترجمة موقع</h3><p data-key="port3-desc">ترجمة كاملة لمتجر إلكتروني إلى 3 لغات.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== RESUME ===== -->
+<section id="resume">
+    <div class="container">
+        <h2 class="section-title" data-key="resume-title">السيرة الذاتية</h2>
+        <div class="resume-item">
+            <h3 data-key="resume1-title">🎓 بكالوريوس في علوم الحاسوب</h3>
+            <p class="date" data-key="resume1-date">2020 – 2024</p>
+            <p data-key="resume1-desc">جامعة الجزائر – تخصص تطوير الويب وقواعد البيانات.</p>
+        </div>
+        <div class="resume-item">
+            <h3 data-key="resume2-title">💼 مطور ويب – شركة إبداع تك</h3>
+            <p class="date" data-key="resume2-date">2024 – الآن</p>
+            <p data-key="resume2-desc">تطوير واجهات مستخدم تفاعلية باستخدام React و JavaScript.</p>
+        </div>
+        <div class="resume-item">
+            <h3 data-key="resume3-title">✍️ كاتب ومترجم مستقل</h3>
+            <p class="date" data-key="resume3-date">2022 – الآن</p>
+            <p data-key="resume3-desc">كتابة مقالات تقنية، تسويقية، وترجمة محتوى بين العربية والإنجليزية والفرنسية.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+    <div class="container">
+        <h2 class="section-title" data-key="testimonials-title">آراء العملاء</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p data-key="testimonial1-text">“تعاون ممتاز، احترافية في العمل والتواصل. أنصح به بشدة.”</p>
+                <h4 data-key="testimonial1-name">– أحمد خالد</h4>
+            </div>
+            <div class="testimonial-card">
+                <div><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p data-key="testimonial2-text">“ترجمة دقيقة وسريعة، وفهم عميق للمحتوى التقني.”</p>
+                <h4 data-key="testimonial2-name">– سارة بن عمر</h4>
+            </div>
+            <div class="testimonial-card">
+                <div><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p data-key="testimonial3-text">“موقعي أصبح احترافياً بفضل راهيم، أنصح الجميع بالتعامل معه.”</p>
+                <h4 data-key="testimonial3-name">– محمد علي</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title" data-key="contact-title">تواصل معي</h2>
+        <div class="contact-wrap">
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> <strong data-key="contact-phone-label">الهاتف:</strong> <span dir="ltr">0549995897</span></p>
+                <p><i class="fas fa-envelope"></i> <strong data-key="contact-email-label">البريد:</strong> rahimmoussouni77@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> <strong data-key="contact-location-label">الجزائر</strong> <span data-key="contact-location-desc">– أعمل عن بُعد</span></p>
+                <p style="margin-top:20px;" data-key="contact-note">يمكنك التواصل معي مباشرة عبر الهاتف أو البريد الإلكتروني، أو عبر نموذج التواصل أدناه.</p>
+            </div>
+            <form action="mailto:rahimmoussouni77@gmail.com" method="post" enctype="text/plain">
+                <input type="text" name="name" placeholder="الاسم الكامل" data-key="contact-form-name" required>
+                <input type="email" name="email" placeholder="البريد الإلكتروني" data-key="contact-form-email" required>
+                <input type="text" name="subject" placeholder="الموضوع" data-key="contact-form-subject">
+                <textarea name="message" placeholder="اكتب رسالتك هنا..." data-key="contact-form-message" required></textarea>
+                <button type="submit" class="btn" style="width:100%;" data-key="contact-form-btn">إرسال الرسالة</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="margin-top:15px;" data-key="footer-copy">&copy; 2026 راهيم موسوني – جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT - LANGUAGE SWITCHER ===== -->
+<script>
+    // ===== TRANSLATIONS =====
+    const translations = {
+        ar: {
+            "nav-home": "الرئيسية",
+            "nav-about": "عني",
+            "nav-portfolio": "أعمالي",
+            "nav-resume": "السيرة الذاتية",
+            "nav-testimonials": "آراء العملاء",
+            "nav-contact": "تواصل",
+            "hero-title": "مرحباً، أنا <span>راهيم موسوني</span>",
+            "hero-sub": "مطور ويب | كاتب | مترجم",
+            "hero-tag1": "💻 Front-End Developer",
+            "hero-tag2": "✍️ كاتب محتوى",
+            "hero-tag3": "🌍 مترجم (عربي - إنجليزي - فرنسي)",
+            "hero-btn1": "اطلع على أعمالي",
+            "hero-btn2": "تواصل معي",
+            "about-title": "عنّي",
+            "about-p1": "أنا راهيم موسوني، شغوف بمجال تطوير الويب، الكتابة الإبداعية، والترجمة الاحترافية. أدمج بين التقنية واللغة لأقدّم محتوى رقمي مميز ومواقع ويب سلسة وجذابة.",
+            "about-p2": "أعمل على تحويل الأفكار إلى تجارب رقمية، وأساعد العلامات التجارية في إيصال صوتها بوضوح واحترافية.",
+            "about-grid1": "<i class='fas fa-code'></i> <strong>مطور ويب</strong> – HTML, CSS, JavaScript, React",
+            "about-grid2": "<i class='fas fa-pen-fancy'></i> <strong>كاتب</strong> – تدوين، محتوى تسويقي، مقالات",
+            "about-grid3": "<i class='fas fa-language'></i> <strong>مترجم</strong> – عربي، إنجليزي، فرنسي",
+            "about-grid4": "<i class='fas fa-rocket'></i> <strong>شغفي</strong> – الإبداع والدقة والجودة",
+            "portfolio-title": "أعمالي",
+            "port1-title": "موقع شركة تقنية",
+            "port1-desc": "تصميم وتطوير موقع متجاوب لشركة ناشئة.",
+            "port2-title": "مدونة شخصية",
+            "port2-desc": "قوالب كتابة احترافية ومحتوى متجدد.",
+            "port3-title": "ترجمة موقع",
+            "port3-desc": "ترجمة كاملة لمتجر إلكتروني إلى 3 لغات.",
+            "resume-title": "السيرة الذاتية",
+            "resume1-title": "🎓 بكالوريوس في علوم الحاسوب",
+            "resume1-date": "2020 – 2024",
+            "resume1-desc": "جامعة الجزائر – تخصص تطوير الويب وقواعد البيانات.",
+            "resume2-title": "💼 مطور ويب – شركة إبداع تك",
+            "resume2-date": "2024 – الآن",
+            "resume2-desc": "تطوير واجهات مستخدم تفاعلية باستخدام React و JavaScript.",
+            "resume3-title": "✍️ كاتب ومترجم مستقل",
+            "resume3-date": "2022 – الآن",
+            "resume3-desc": "كتابة مقالات تقنية، تسويقية، وترجمة محتوى بين العربية والإنجليزية والفرنسية.",
+            "testimonials-title": "آراء العملاء",
+            "testimonial1-text": '"تعاون ممتاز، احترافية في العمل والتواصل. أنصح به بشدة."',
+            "testimonial1-name": "– أحمد خالد",
+            "testimonial2-text": '"ترجمة دقيقة وسريعة، وفهم عميق للمحتوى التقني."',
+            "testimonial2-name": "– سارة بن عمر",
+            "testimonial3-text": '"موقعي أصبح احترافياً بفضل راهيم، أنصح الجميع بالتعامل معه."',
+            "testimonial3-name": "– محمد علي",
+            "contact-title": "تواصل معي",
+            "contact-phone-label": "الهاتف:",
+            "contact-email-label": "البريد:",
+            "contact-location-label": "الجزائر",
+            "contact-location-desc": "– أعمل عن بُعد",
+            "contact-note": "يمكنك التواصل معي مباشرة عبر الهاتف أو البريد الإلكتروني، أو عبر نموذج التواصل أدناه.",
+            "contact-form-name": "الاسم الكامل",
+            "contact-form-email": "البريد الإلكتروني",
+            "contact-form-subject": "الموضوع",
+            "contact-form-message": "اكتب رسالتك هنا...",
+            "contact-form-btn": "إرسال الرسالة",
+            "footer-copy": "© 2026 راهيم موسوني – جميع الحقوق محفوظة"
+        },
+        en: {
+            "nav-home": "Home",
+            "nav-about": "About",
+            "nav-portfolio": "Portfolio",
+            "nav-resume": "Resume",
+            "nav-testimonials": "Testimonials",
+            "nav-contact": "Contact",
+            "hero-title": "Hello, I'm <span>Rahim Moussouni</span>",
+            "hero-sub": "Web Developer | Writer | Translator",
+            "hero-tag1": "💻 Front-End Developer",
+            "hero-tag2": "✍️ Content Writer",
+            "hero-tag3": "🌍 Translator (Arabic - English - French)",
+            "hero-btn1": "View My Work",
+            "hero-btn2": "Contact Me",
+            "about-title": "About Me",
+            "about-p1": "I'm Rahim Moussouni, passionate about web development, creative writing, and professional translation. I combine technology and language to deliver exceptional digital content and seamless websites.",
+            "about-p2": "I turn ideas into digital experiences and help brands communicate their voice clearly and professionally.",
+            "about-grid1": "<i class='fas fa-code'></i> <strong>Web Developer</strong> – HTML, CSS, JavaScript, React",
+            "about-grid2": "<i class='fas fa-pen-fancy'></i> <strong>Writer</strong> – Blogging, Marketing Content, Articles",
+            "about-grid3": "<i class='fas fa-language'></i> <strong>Translator</strong> – Arabic, English, French",
+            "about-grid4": "<i class='fas fa-rocket'></i> <strong>My Passion</strong> – Creativity, Precision & Quality",
+            "portfolio-title": "My Work",
+            "port1-title": "Tech Company Website",
+            "port1-desc": "Design and development of a responsive site for a startup.",
+            "port2-title": "Personal Blog",
+            "port2-desc": "Professional writing templates and fresh content.",
+            "port3-title": "Website Translation",
+            "port3-desc": "Full translation of an e-commerce store into 3 languages.",
+            "resume-title": "Resume",
+            "resume1-title": "🎓 Bachelor's in Computer Science",
+            "resume1-date": "2020 – 2024",
+            "resume1-desc": "University of Algiers – Specialized in Web Development & Databases.",
+            "resume2-title": "💼 Web Developer – Ibdâa Tech",
+            "resume2-date": "2024 – Present",
+            "resume2-desc": "Building interactive UIs using React and JavaScript.",
+            "resume3-title": "✍️ Freelance Writer & Translator",
+            "resume3-date": "2022 – Present",
+            "resume3-desc": "Writing technical articles, marketing content, and translating between Arabic, English, and French.",
+            "testimonials-title": "Testimonials",
+            "testimonial1-text": '"Great collaboration, professional work and communication. Highly recommended."',
+            "testimonial1-name": "– Ahmed Khaled",
+            "testimonial2-text": '"Accurate and fast translation with deep understanding of technical content."',
+            "testimonial2-name": "– Sara Ben Omar",
+            "testimonial3-text": '"My website became professional thanks to Rahim. I recommend him to everyone."',
+            "testimonial3-name": "– Mohamed Ali",
+            "contact-title": "Contact Me",
+            "contact-phone-label": "Phone:",
+            "contact-email-label": "Email:",
+            "contact-location-label": "Algeria",
+            "contact-location-desc": "– Working Remotely",
+            "contact-note": "You can reach me directly via phone or email, or through the contact form below.",
+            "contact-form-name": "Full Name",
+            "contact-form-email": "Email Address",
+            "contact-form-subject": "Subject",
+            "contact-form-message": "Write your message here...",
+            "contact-form-btn": "Send Message",
+            "footer-copy": "© 2026 Rahim Moussouni – All Rights Reserved"
+        },
+        fr: {
+            "nav-home": "Accueil",
+            "nav-about": "À propos",
+            "nav-portfolio": "Portfolio",
+            "nav-resume": "CV",
+            "nav-testimonials": "Avis",
+            "nav-contact": "Contact",
+            "hero-title": "Bonjour, je suis <span>Rahim Moussouni</span>",
+            "hero-sub": "Développeur Web | Rédacteur | Traducteur",
+            "hero-tag1": "💻 Développeur Front-End",
+            "hero-tag2": "✍️ Rédacteur de contenu",
+            "hero-tag3": "🌍 Traducteur (Arabe - Anglais - Français)",
+            "hero-btn1": "Voir mes travaux",
+            "hero-btn2": "Me contacter",
+            "about-title": "À propos de moi",
+            "about-p1": "Je suis Rahim Moussouni, passionné par le développement web, la rédaction créative et la traduction professionnelle. Je combine technologie et langage pour offrir un contenu numérique exceptionnel et des sites web fluides et attrayants.",
+            "about-p2": "Je transforme les idées en expériences numériques et j'aide les marques à communiquer leur message avec clarté et professionnalisme.",
+            "about-grid1": "<i class='fas fa-code'></i> <strong>Développeur Web</strong> – HTML, CSS, JavaScript, React",
+            "about-grid2": "<i class='fas fa-pen-fancy'></i> <strong>Rédacteur</strong> – Blogs, Contenu marketing, Articles",
+            "about-grid3": "<i class='fas fa-language'></i> <strong>Traducteur</strong> – Arabe, Anglais, Français",
+            "about-grid4": "<i class='fas fa-rocket'></i> <strong>Ma passion</strong> – Créativité, Précision & Qualité",
+            "portfolio-title": "Mes travaux",
+            "port1-title": "Site d'une entreprise tech",
+            "port1-desc": "Conception et développement d'un site responsive pour une startup.",
+            "port2-title": "Blog personnel",
+            "port2-desc": "Modèles d'écriture professionnels et contenu actualisé.",
+            "port3-title": "Traduction de site web",
+            "port3-desc": "Traduction complète d'une boutique e-commerce en 3 langues.",
+            "resume-title": "CV",
+            "resume1-title": "🎓 Licence en Informatique",
+            "resume1-date": "2020 – 2024",
+            "resume1-desc": "Université d'Alger – Spécialisation en développement web et bases de données.",
+            "resume2-title": "💼 Développeur Web – Ibdâa Tech",
+            "resume2-date": "2024 – Présent",
+            "resume2-desc": "Développement d'interfaces utilisateur interactives avec React et JavaScript.",
+            "resume3-title": "✍️ Rédacteur & Traducteur Freelance",
+            "resume3-date": "2022 – Présent",
+            "resume3-desc": "Rédaction d'articles techniques, de contenu marketing et traduction entre l'arabe, l'anglais et le français.",
+            "testimonials-title": "Avis clients",
+            "testimonial1-text": '"Excellente collaboration, professionnalisme et communication. Je le recommande vivement."',
+            "testimonial1-name": "– Ahmed Khaled",
+            "testimonial2-text": '"Traduction précise et rapide, avec une compréhension approfondie du contenu technique."',
+            "testimonial2-name": "– Sara Ben Omar",
+            "testimonial3-text": '"Mon site est devenu professionnel grâce à Rahim. Je le recommande à tous."',
+            "testimonial3-name": "– Mohamed Ali",
+            "contact-title": "Contactez-moi",
+            "contact-phone-label": "Téléphone :",
+            "contact-email-label": "Email :",
+            "contact-location-label": "Algérie",
+            "contact-location-desc": "– Travail à distance",
+            "contact-note": "Vous pouvez me joindre directement par téléphone ou par email, ou via le formulaire ci-dessous.",
+            "contact-form-name": "Nom complet",
+            "contact-form-email": "Adresse email",
+            "contact-form-subject": "Sujet",
+            "contact-form-message": "Écrivez votre message ici...",
+            "contact-form-btn": "Envoyer le message",
+            "footer-copy": "© 2026 Rahim Moussouni – Tous droits réservés"
+        }
+    };
+
+    // ===== APPLY LANGUAGE =====
+    function applyLanguage(lang) {
+        // Update all elements with data-key
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if (translations[lang] && translations[lang][key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else if (el.tagName === 'BUTTON') {
+                    el.textContent = translations[lang][key];
+                } else {
+                    el.innerHTML = translations[lang][key];
+                }
+            }
+        });
+
+        // Update direction
+        const html = document.documentElement;
+        if (lang === 'ar') {
+            html.setAttribute('dir', 'rtl');
+            html.setAttribute('lang', 'ar');
+        } else {
+            html.setAttribute('dir', 'ltr');
+            html.setAttribute('lang', lang);
+        }
+
+        // Update active button
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        // Save preference
+        localStorage.setItem('preferred-lang', lang);
+    }
+
+    // ===== LANGUAGE SWITCHER EVENTS =====
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const lang = this.getAttribute('data-lang');
+            applyLanguage(lang);
+        });
+    });
+
+    // ===== LOAD SAVED LANGUAGE =====
+    const savedLang = localStorage.getItem('preferred-lang') || 'ar';
+    applyLanguage(savedLang);
+</script>
+
+</body>
+</html>
